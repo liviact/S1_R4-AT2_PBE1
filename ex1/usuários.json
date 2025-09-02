@@ -1,0 +1,29 @@
+[
+    {
+        "id": 1,
+        "nome": "livia",
+        "email": "livia@gmail.com"
+    },
+    {
+        "id": 2,
+        "nome": "julia",
+        "email": "julia@gmail.com"
+    },
+    {
+        "id" : 3,
+        "nome" : "fernanda",
+        "email" : "fernanda@gmail.com"
+    },
+    {
+        
+        "id" : 4,
+        "nome" : "bruno",
+        "email" : "bruno@gmail.com"
+    },
+    {
+        
+        "id" : 5,
+        "nome" : "danielly",
+        "email" : "danielly@gmail.com"
+    }
+]
