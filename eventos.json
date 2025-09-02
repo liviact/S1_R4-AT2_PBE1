@@ -1,0 +1,6 @@
+ [
+  { "id": 1, "nome": "Show de Rock", "data": "2025-08-10" },
+  { "id": 2, "nome": "Feira de Tecnologia", "data": "2025-08-12" },
+  { "id": 3, "nome": "Congresso de Saúde", "data": "2025-08-10" },
+  { "id": 4, "nome": "Workshop de Programação", "data": "2025-09-01" }
+]
