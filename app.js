@@ -9,12 +9,18 @@ const PORT = 8081;
 
 app.get("/usuarios", (req, res) => {
     try {
-        // ler o arquivo JSON
-        const dados = fs.readFileSync('./usuarios.json', 'utf-8');
+         const { nome } = req.query;
+         // ler o arquivo JSON
+         const dados = fs.readFileSync('./usuarios.json', 'utf-8');
+         
+         // conversão JSON em objeto JS
+         let usuarios = JSON.parse(dados);
+         resultado = usuarios.filter(usuario => usuario.nome.toLowerCase().includes(nome.toLowerCase()));
+          //filter: filtra os dados que não correspondem a condição
+            //toLowerCase: torna todas as fontes minusculas
+           // includes: verifica se o texto pesquisado aparece o nome do produto
 
-        // conversão JSON em objeto JS
-        let usuarios = JSON.parse(dados);
-        res.status(200).json(usuarios);
+        res.status(200).json(resultado);
     } catch (error) {
         console.error("erro ao ler o arquivo JSON", error);
         res.status(500).send("erro interno no servidor!");
