@@ -3,22 +3,24 @@ const express = require("express");
 
 //cria uma instância do express, que representa o aplicativo web
 const app = express();
+const fs = require("fs");
 
 const PORT = 8081;
 
-try{ 
-    // ler o arquivo JSON
-    const dados = fs.readFileSync('./usuarios.json', 'utf-8');
-    
-    // conversão JSON em objeto JS
-    let usuarios = JSON.parse(dados);
-    res.status(200).json(usuarios);
-} catch (error) {
-    console.error("erro ao ler o arquivo JSON", error);
-    res.status(500).send("erro interno no servidor!");
-};
+app.get("/usuarios", (req, res) => {
+    try {
+        // ler o arquivo JSON
+        const dados = fs.readFileSync('./usuarios.json', 'utf-8');
 
+        // conversão JSON em objeto JS
+        let usuarios = JSON.parse(dados);
+        res.status(200).json(usuarios);
+    } catch (error) {
+        console.error("erro ao ler o arquivo JSON", error);
+        res.status(500).send("erro interno no servidor!");
+    };
 
+});
 
 app.listen(
     PORT, () => {
